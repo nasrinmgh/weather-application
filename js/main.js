@@ -1,6 +1,5 @@
-import { showLoginForm, enabelSignUpForm } from "./forms.js";
-import { handleSignUpSubmit } from "./auth.js";
-import { goToResetForm } from "./forms.js";
+import { showLoginForm, enabelSignUpForm, goToResetForm } from "../js/forms.js";
+import { handleSignUpSubmit, showEnterStatus } from "./auth.js";
 import { auth } from "../APIs/firebase-config.js";
 import {
   createUserWithEmailAndPassword,
@@ -13,11 +12,12 @@ import {
   showLoadingState,
   toggleCards,
 } from "./weather-page.js";
-import { showEnterStatus } from "./auth.js";
 
 async function loadPage(page) {
   try {
-    const response = await fetch(`/weather-application/pages/${page}.html`);
+    const response = await fetch(
+      `${import.meta.env.BASE_URL}pages/${page}.html`,
+    );
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
@@ -46,9 +46,9 @@ let formsListenersAdded = false;
 
 function setupFormsEventListeners() {
   if (formsListenersAdded) return;
-
+  formsListenersAdded = true;
   const signUpBtn = document.getElementById("signUp");
-  const signInBtn = document.getElementById("signIn");
+  // const signInBtn = document.getElementById("signIn");
   const forgetPassBtn = document.getElementById("resetPassLink");
   const registerForm = document.querySelector(".register-form form");
   const loginForm = document.querySelector(".login-form form");
@@ -71,14 +71,14 @@ function setupFormsEventListeners() {
     });
   }
 
-  // sign in btn- go to home page
+  /* sign in btn- go to home page
   if (signInBtn) {
     signInBtn.addEventListener("click", (e) => {
       e.preventDefault();
       handleLogin();
     });
   }
-
+*/
   // Reset pass form
   if (forgetPassBtn) {
     forgetPassBtn.addEventListener("click", (e) => {
@@ -91,7 +91,11 @@ function setupFormsEventListeners() {
   if (registerForm) {
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      await handleCreateAccount();
+      const success = await handleSignUpSubmit(e);
+      if (success) {
+        showEnterStatus("signup");
+        showLoginForm();
+      }
     });
   }
 
@@ -104,6 +108,7 @@ function setupFormsEventListeners() {
   }
 }
 
+/*
 async function handleCreateAccount() {
   const email = document.getElementById("signEmail").value;
   const password = document.getElementById("signPassword").value;
@@ -136,7 +141,7 @@ async function handleCreateAccount() {
     let userCredential = await createUserWithEmailAndPassword(
       auth,
       email,
-      password
+      password,
     );
     if (userCredential) {
       showEnterStatus("signup");
@@ -156,13 +161,13 @@ async function handleCreateAccount() {
     }
   }
 }
-
+*/
 async function handleLogin() {
-  const loginEmail = document.getElementById("logEmail")?.value;
+  const loginEmail = document.getElementById("logEmail")?.value.trim();
   const loginPassword = document.getElementById("logPassword")?.value;
 
   if (!loginEmail || !loginPassword) {
-    loadPage("home");
+    alert("Please enter your email and password");
     return;
   }
 
@@ -170,7 +175,7 @@ async function handleLogin() {
     let userCredential = await signInWithEmailAndPassword(
       auth,
       loginEmail,
-      loginPassword
+      loginPassword,
     );
     if (userCredential) {
       showEnterStatus("login");
