@@ -1,0 +1,27 @@
+{
+  "name": "weather-application",
+  "version": "1.0.0",
+  "description": "This is modern weather application, featuring Firebase authentication and OpenWeather API integration. Users can create an account, log in securely, and manage favorite cities to quickly access weather updates.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite",
+    "preview": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nasrinmgh/weather-application.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nasrinmgh/weather-application/issues"
+  },
+  "homepage": "https://github.com/nasrinmgh/weather-application#readme",
+  "devDependencies": {
+    "vite": "^8.2.2"
+  }
+}
