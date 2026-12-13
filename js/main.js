@@ -15,9 +15,9 @@ import {
 
 async function loadPage(page) {
   try {
-    const response = await fetch(
-      `${import.meta.env.BASE_URL}pages/${page}.html`,
-    );
+    const pageUrl = new URL(`../pages/${page}.html`, import.meta.url);
+    const response = await fetch(pageUrl);
+
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
@@ -28,6 +28,7 @@ async function loadPage(page) {
     if (page === "forms") {
       setupFormsEventListeners();
     }
+
     if (page === "home") {
       loadHomePageScripts();
     }
