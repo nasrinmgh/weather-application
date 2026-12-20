@@ -16,6 +16,16 @@ A modern weather app with Firebase authentication and OpenWeather API integratio
 - **Hamburger menu** on every page after login, with Home and Log out
 - **Responsive layout** with a glass-style UI and loading screen
 
+## Screenshots
+
+|                             Login                              |                              Sign up                              |                             Home                             |
+| :------------------------------------------------------------: | :---------------------------------------------------------------: | :----------------------------------------------------------: |
+| <img src="screenshots/login.png" width="220" alt="Login page"> | <img src="screenshots/signup.png" width="220" alt="Sign up page"> | <img src="screenshots/home.png" width="220" alt="Home page"> |
+
+|                                Saved locations                                |                           Hourly forecast                            |                           Daily forecast                           |
+| :---------------------------------------------------------------------------: | :------------------------------------------------------------------: | :----------------------------------------------------------------: |
+| <img src="screenshots/locations.png" width="220" alt="Saved locations panel"> | <img src="screenshots/hourly.png" width="220" alt="Hourly forecast"> | <img src="screenshots/daily.png" width="220" alt="Daily forecast"> |
+
 ## Tech Stack
 
 - HTML, CSS, vanilla JavaScript (ES modules, no framework)
@@ -32,6 +42,7 @@ weather-application/
 ├── package.json
 ├── APIs/
 │   └── firebase-config.js  # Firebase initialization (exports `auth`)
+├── screenshots/            # Images used in this README
 ├── css/
 │   ├── style.css           # Base styles, forms, menu, dialogs
 │   ├── home.css            # Home page and saved-locations panel
