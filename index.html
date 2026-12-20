@@ -19,7 +19,18 @@
 
 <body>
     <main id="app"></main>
-
+    <nav class="app-menu" id="appMenu">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        <ul class="menu-list" id="menuList">
+            <li><button type="button" id="menuHome">Home</button></li>
+            <li><button type="button" id="menuLogout">Log out</button></li>
+        </ul>
+    </nav>
     <!-- J.S SCRIPTS-->
     <script type="module" src="./js/main.js"></script>
 </body>

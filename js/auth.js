@@ -28,6 +28,11 @@ export async function credentialCheck() {
     return false;
   }
 
+  const createBtn = document.getElementById("createAccountBtn");
+  const originalText = createBtn.textContent;
+  createBtn.disabled = true;
+  createBtn.textContent = "Creating account...";
+
   try {
     await createUserWithEmailAndPassword(auth, email, pass);
     return true;
@@ -42,6 +47,9 @@ export async function credentialCheck() {
       alert("Sign up failed: " + error.message);
     }
     return false;
+  } finally {
+    createBtn.disabled = false;
+    createBtn.textContent = originalText;
   }
 }
 
@@ -66,7 +74,7 @@ export async function loginUser(email, password) {
     const userCredential = await signInWithEmailAndPassword(
       auth,
       email,
-      password
+      password,
     );
     return userCredential;
   } catch (error) {

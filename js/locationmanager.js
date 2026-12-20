@@ -1,8 +1,20 @@
+let pendingDeleteCard = null;
+
 export function locationManagerInitialize() {
+  // Re-render every time the panel opens
+  renderCities();
+  closeDeleteConfirm();
+
+  // Attach listeners only once
+  const manager = document.querySelector(".location-manager");
+  if (manager.dataset.ready) return;
+  manager.dataset.ready = "true";
+
   const crossBtn = document.getElementById("crossBtn");
   if (crossBtn) {
-    crossBtn.addEventListener("click", function () {
-      document.querySelector(".location-manager").classList.remove("show");
+    crossBtn.addEventListener("click", () => {
+      closeDeleteConfirm();
+      manager.classList.remove("show");
     });
   }
 
@@ -10,56 +22,122 @@ export function locationManagerInitialize() {
   if (searchBtn) {
     searchBtn.addEventListener("click", () => {
       const city = document.getElementById("searchInput").value.trim();
-      if (!city) {
-        return;
-      }
+      if (!city) return;
       getLocation(city);
-      renderCities();
     });
   }
 
   document.querySelector(".saved-cities").addEventListener("click", (e) => {
     if (e.target.closest(".delete-city")) {
-      deleteCityCard(e);
+      openDeleteConfirm(e);
     } else if (e.target.closest(".choose-city")) {
       chooseDefaultCity(e);
     }
   });
 
-  renderCities();
-  loadDefaultCity();
+  // Confirm dialog buttons
+  document
+    .getElementById("confirmCancel")
+    .addEventListener("click", closeDeleteConfirm);
+  document
+    .getElementById("confirmDelete")
+    .addEventListener("click", confirmDeleteCity);
+  // Click on the dark backdrop also cancels
+  document.getElementById("confirmOverlay").addEventListener("click", (e) => {
+    if (e.target.id === "confirmOverlay") closeDeleteConfirm();
+  });
 }
 
-function deleteCityCard(event) {
-  const clickedBtn = event.target;
-  const parentCard = clickedBtn.closest(".city-card");
-  const deletedCity = parentCard.querySelector(".city-card-name").textContent;
+// Step 1: X clicked, ask first
+function openDeleteConfirm(event) {
+  pendingDeleteCard = event.target.closest(".city-card");
+  const cityName =
+    pendingDeleteCard.querySelector(".city-card-name").textContent;
+  document.getElementById("confirmCityName").textContent = cityName;
+
+  const overlay = document.getElementById("confirmOverlay");
+  overlay.classList.add("show");
+  overlay.style.cssText = `
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 8, 40, 0.7);
+  `;
+}
+
+function closeDeleteConfirm() {
+  pendingDeleteCard = null;
+  const overlay = document.getElementById("confirmOverlay");
+  if (overlay) {
+    overlay.classList.remove("show");
+    overlay.style.display = "none";
+  }
+}
+
+// Step 2: user pressed Delete, now actually remove
+function confirmDeleteCity() {
+  if (!pendingDeleteCard) return;
+
+  const deletedCity =
+    pendingDeleteCard.querySelector(".city-card-name").textContent;
+
   let savedCities = JSON.parse(localStorage.getItem("savedCities")) || [];
   savedCities = savedCities.filter((city) => city !== deletedCity);
   localStorage.setItem("savedCities", JSON.stringify(savedCities));
-  console.log(savedCities);
-  parentCard.remove();
-}
 
+  // If the deleted city was the default, clear it
+  if (localStorage.getItem("defaultCity") === deletedCity) {
+    localStorage.removeItem("defaultCity");
+  }
+
+  pendingDeleteCard.remove();
+  closeDeleteConfirm();
+}
 // Save a city as default
 function chooseDefaultCity(event) {
-  const clicked = event.target;
-  const parent = clicked.closest(".city-card");
-  const leftSide = parent.querySelector(".left-side");
+  const card = event.target.closest(".city-card");
+  const cityName = card.querySelector(".city-card-name").textContent;
+  localStorage.setItem("defaultCity", cityName);
+  renderCities(); // redraws tags and icons
+}
 
-  document.querySelectorAll(".default-sign").forEach((sign) => sign.remove());
-  document
-    .querySelectorAll(".choose-city")
-    .forEach((icon) => (icon.style.display = "block"));
+function createCityCard(cityName) {
+  if (!cityName || typeof cityName !== "string") return;
 
-  clicked.style.display = "none";
-  const defaultSign = document.createElement("div");
-  defaultSign.classList.add("default-sign");
-  defaultSign.textContent = "default";
-  leftSide.append(defaultSign);
+  const isDefault = localStorage.getItem("defaultCity") === cityName;
 
-  const defaultCity = leftSide.querySelector(".city-card-name").textContent;
-  localStorage.setItem("defaultCity", defaultCity);
+  const card = document.createElement("div");
+  card.classList.add("city-card", "glass");
+
+  card.innerHTML = `
+    <div class="left-side">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+        <path d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z" />
+      </svg>
+      <h5 class="city-card-name"></h5>
+    </div>
+    <div class="right-side">
+      ${isDefault ? '<div class="default-sign">default</div>' : ""}
+      ${
+        isDefault
+          ? ""
+          : `<svg class="choose-city" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+        <path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" />
+      </svg>`
+      }
+      <svg class="delete-city" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+        <path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
+      </svg>
+    </div>
+  `;
+
+  card.querySelector(".city-card-name").textContent = cityName;
+  document.querySelector(".saved-cities").prepend(card);
+
+  document.getElementById("searchInput").value = "";
 }
 
 function loadDefaultCity() {
@@ -94,7 +172,7 @@ async function getLocation(city) {
 
   if (
     savedCities.some(
-      (c) => typeof c == "string" && c.toLowerCase() === city.toLowerCase()
+      (c) => typeof c == "string" && c.toLowerCase() === city.toLowerCase(),
     )
   ) {
     alert("You already saved this city");
@@ -124,48 +202,6 @@ async function getLocation(city) {
     console.error("Failed to fetch city:", error);
     alert("Can not find the city, please try again");
   }
-}
-
-function createCityCard(cityName) {
-  const card = document.createElement("div");
-  card.classList.add("city-card", "glass");
-
-  if (!cityName) {
-    return;
-  }
-  if (typeof cityName !== "string") {
-    return;
-  }
-
-  card.innerHTML = `
-  <div>
-      <div class="left-side">
-         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-         <path
-         d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z" />
-         </svg>
-        <h5 class="city-card-name"></h5>
-      </div>
-      <div class="right-side">
-         <svg class="choose-city" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-         <path
-         d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" />
-         </svg>
-         <svg class="delete-city" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-         <path
-         d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
-         </svg>
-      </div>
-  </div>
-  `;
-
-  const cardsContainer = document.querySelector(".saved-cities");
-  const cityTitle = card.querySelector(".city-card-name");
-  cityTitle.textContent = cityName;
-  cardsContainer.prepend(card);
-
-  const cityInput = document.getElementById("searchInput");
-  cityInput.value = "";
 }
 
 function addCityToLocalStorage(cityName) {
