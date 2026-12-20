@@ -347,3 +347,105 @@ TODO/*.hourly-card .hourly-icon {
 .toggle-options .daily-card {
   flex-shrink: 0;
 }
+
+/* ===== Responsive weather page ===== */
+
+/* Toggle: fills the available width, up to 25rem */
+.forecast-toggle {
+  width: calc(100% - 2rem);
+  max-width: 25rem;
+}
+
+.toggle-switch {
+  display: block;
+  width: 100%;
+}
+
+.slider {
+  box-sizing: border-box;
+  width: 100%;
+  height: 1.8rem;
+  padding: 0;
+}
+
+/* White pill is exactly half the toggle and moves by its own width */
+.slider::after {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+}
+
+/* Labels sit centered in each half, whatever the width */
+.forecast-toggle .toggle-label {
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.forecast-toggle #hourlyToggle,
+.forecast-toggle #dailyToggle {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  font-size: clamp(0.65rem, 3.3vw, 0.8rem);
+}
+
+.forecast-toggle #hourlyToggle {
+  left: 0;
+  right: auto;
+}
+
+.forecast-toggle #dailyToggle {
+  left: 50%;
+  right: auto;
+}
+
+/* Lists and cards: fluid width */
+.toggle-options {
+  width: 100%;
+  max-width: 25rem;
+}
+
+.toggle-options .hourly-forecast,
+.toggle-options .daily-forecast {
+  left: 0;
+  width: 100%;
+  max-width: 25rem;
+  box-sizing: border-box;
+}
+
+.hourly-card,
+.daily-card {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Small screens: cards wrap into two rows */
+@media (max-width: 380px) {
+  .hourly-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    row-gap: 0.2rem;
+    padding: 0.5rem 0;
+  }
+
+  .daily-card {
+    flex-wrap: wrap;
+  }
+
+  .daily-card .left-info {
+    padding: 1rem;
+  }
+
+  .daily-card .right-info {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 1rem 1rem;
+  }
+}
