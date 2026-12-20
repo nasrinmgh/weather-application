@@ -181,7 +181,7 @@ input[type="checkbox"]:checked + .slider::after {
 .toggle-options .hourly-forecast,
 .toggle-options .daily-forecast {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-direction: column;
   max-width: 25rem;
@@ -336,4 +336,14 @@ TODO/*.hourly-card .hourly-icon {
 
 .daily-card .weather-icon #dailyPop {
   color: #67e8f9;
+}
+
+.toggle-options .hourly-forecast,
+.toggle-options .daily-forecast {
+  justify-content: flex-start;
+}
+
+.toggle-options .hourly-card,
+.toggle-options .daily-card {
+  flex-shrink: 0;
 }
