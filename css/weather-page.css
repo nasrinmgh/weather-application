@@ -30,7 +30,8 @@
   gap: 0.5rem;
   width: 100%;
   height: auto;
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
     "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
   color: #ffff;
 }
@@ -62,6 +63,11 @@
   justify-content: center;
   align-items: center;
   gap: 1rem;
+}
+
+/* let clicks pass through the texts to the slider underneath */
+.forecast-toggle .toggle-label {
+  pointer-events: none;
 }
 
 /* Toggle divs */
@@ -197,6 +203,11 @@ input[type="checkbox"]:checked + .slider::after {
   pointer-events: auto;
 }
 
+.toggle-options .hourly-forecast.hidden,
+.toggle-options .daily-forecast.hidden {
+  display: none;
+}
+
 .toggle-options .hourly-forecast {
   margin: 1rem;
 }
@@ -325,25 +336,4 @@ TODO/*.hourly-card .hourly-icon {
 
 .daily-card .weather-icon #dailyPop {
   color: #67e8f9;
-}
-
-.back-home {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: transparent;
-  position: relative;
-  top: 0;
-  right: 12rem;
-  border: 0;
-  width: 2rem;
-  height: 2rem;
-  z-index: 9999;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.back-home svg {
-  fill: #2a1b558f;
-  width: 2rem;
 }

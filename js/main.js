@@ -4,6 +4,7 @@ import { auth } from "../APIs/firebase-config.js";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 import { locationManagerInitialize } from "./locationmanager.js";
 import {
@@ -12,6 +13,23 @@ import {
   showLoadingState,
   toggleCards,
 } from "./weather-page.js";
+import { initMenu, showMenu, hideMenu } from "./menu.js";
+
+// Show / hide password (works for login + signup forms)
+document.addEventListener("click", (e) => {
+  const toggleBtn = e.target.closest(".toggle-password");
+  if (!toggleBtn) return;
+
+  const input = toggleBtn.parentElement.querySelector("input");
+  const isHidden = input.type === "password";
+
+  input.type = isHidden ? "text" : "password";
+  toggleBtn.classList.toggle("is-visible", isHidden);
+  toggleBtn.setAttribute(
+    "aria-label",
+    isHidden ? "Hide password" : "Show password",
+  );
+});
 
 async function loadPage(page) {
   try {
@@ -26,10 +44,13 @@ async function loadPage(page) {
     document.getElementById("app").innerHTML = html;
 
     if (page === "forms") {
+      hideMenu();
+      formsListenersAdded = false; // the forms are freshly injected, so they need new listeners
       setupFormsEventListeners();
     }
 
     if (page === "home") {
+      showMenu();
       loadHomePageScripts();
     }
   } catch (error) {
@@ -172,6 +193,11 @@ async function handleLogin() {
     return;
   }
 
+  const loginBtn = document.getElementById("signIn");
+  const originalText = loginBtn.textContent;
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Logging you in...";
+
   try {
     let userCredential = await signInWithEmailAndPassword(
       auth,
@@ -196,6 +222,10 @@ async function handleLogin() {
     } else {
       alert("Login failed: " + error.message);
     }
+  } finally {
+    // On success the form is replaced by the home page, so this only matters for failures
+    loginBtn.disabled = false;
+    loginBtn.textContent = originalText;
   }
 }
 
@@ -225,4 +255,10 @@ function loadHomePageScripts() {
   });
 }
 
-loadPage("forms");
+initMenu(() => loadPage("forms"));
+
+// On refresh, check for an existing session before choosing a page
+const unsubscribe = onAuthStateChanged(auth, (user) => {
+  unsubscribe(); // only use the first result, so later logins and signups don't trigger it
+  loadPage(user ? "home" : "forms");
+});

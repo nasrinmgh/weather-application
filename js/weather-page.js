@@ -63,12 +63,13 @@ export async function getWeather() {
 
     cityNameDisplay.textContent = cityName;
     currentTemp.textContent = `${Math.round(
-      WEATHER_data.list[0].main.temp - 273.15
+      WEATHER_data.list[0].main.temp - 273.15,
     )}°C`;
 
     airCondition.textContent = WEATHER_data.list[0].weather[0].description;
     humidity.textContent = `H: ${WEATHER_data.list[0].main.humidity}%`;
-    visibility.textContent = `V: ${WEATHER_data.list[0].visibility}m`;
+    const visibilityKm = WEATHER_data.list[0].visibility / 1000;
+    visibility.textContent = `V: ${+visibilityKm.toFixed(1)}km`;
   } catch (error) {
     console.error("Error fetching weather data", error);
     alert("Failed to fetch weather data");
@@ -121,9 +122,8 @@ function displayHourlyCard(WEATHER_data) {
 
     // time
     const ampm = formattedDate.hour24 >= 12 ? "PM" : "AM";
-    smallCard.querySelector(
-      ".hourly-time"
-    ).textContent = `${formattedDate.hour12} ${ampm}`;
+    smallCard.querySelector(".hourly-time").textContent =
+      `${formattedDate.hour12} ${ampm}`;
 
     // icon
     const iconCode = entry.weather[0].icon;
@@ -182,7 +182,7 @@ function processDailyData(WEATHER_data) {
 
     const sumHums = day.humidities.reduce(
       (sum, currentHum) => sum + currentHum,
-      0
+      0,
     );
     const dailyHum = sumHums / day.humidities.length;
 
@@ -190,8 +190,8 @@ function processDailyData(WEATHER_data) {
       weekday: day.dateObj.toLocaleDateString("en-US", { weekday: "long" }),
       date: day.dateObj.getDate(),
       month: day.dateObj.toLocaleDateString("en-US", { month: "short" }),
-      high: Math.round(maxTemp),
-      low: Math.round(minTemp),
+      high: Math.round(maxTemp - 273.15),
+      low: Math.round(minTemp - 273.15),
       hum: Math.round(dailyHum),
       condition: mostFrequent,
     };
@@ -249,15 +249,12 @@ export function toggleCards() {
   const hourlyContainer = document.querySelector(".hourly-forecast");
   const toggleInput = document.querySelector(".toggle-input");
 
-  toggleInput.addEventListener("change", (e) => {
-    if (toggleInput.checked) {
-      // Show daily, hide hourly
-      dailyContainer.classList.remove("hidden");
-      hourlyContainer.classList.add("hidden");
-    } else {
-      // Show hourly, hide daily
-      hourlyContainer.classList.remove("hidden");
-      dailyContainer.classList.add("hidden");
-    }
-  });
+  function showSelected() {
+    const showDaily = toggleInput.checked;
+    dailyContainer.classList.toggle("hidden", !showDaily);
+    hourlyContainer.classList.toggle("hidden", showDaily);
+  }
+
+  showSelected(); // starting state
+  toggleInput.onchange = showSelected; // replaces the old handler instead of adding another
 }

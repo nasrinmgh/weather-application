@@ -47,6 +47,65 @@ h5 {
   font-variation-settings: "wdth" 100;
 }
 
+/* Password show/hide */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+.password-field input {
+  width: calc(21rem - 2.2rem);
+  padding-right: 2.4rem;
+}
+
+.password-field .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  max-width: 1.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 241, 241, 0.7);
+  cursor: pointer;
+}
+
+.password-field .toggle-password svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  max-width: 1.1rem;
+  flex: none;
+}
+
+.toggle-password .icon-eye-off {
+  display: none;
+}
+
+.toggle-password.is-visible .icon-eye {
+  display: none;
+}
+
+.toggle-password.is-visible .icon-eye-off {
+  display: block;
+}
+
+/* Disabled submit buttons while loading */
+form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 input {
   padding: 0;
   margin: 0;
@@ -336,11 +395,17 @@ form button {
 
 .msg-box {
   z-index: 9999;
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   width: 18rem;
   max-width: calc(100% - 2rem);
   height: 4rem;
   padding: 1rem 1.25rem;
-  box-sizing: border-box;
   font-family: cursive;
   font-weight: 500;
   line-height: 1.5rem;
@@ -348,33 +413,27 @@ form button {
   font-size: 0.9rem;
   text-align: center;
   white-space: pre-line;
-  opacity: 0;
-  position: fixed;
-  top: 10%;
-  right: 38%;
-  transform: translateX(40%);
-  transition: transform 400ms ease, opacity 400ms ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.07);
   color: #fff;
-}
+  pointer-events: auto;
 
-.msg-box.hidden {
-  /*display: none;
-*/
-  transform: translateX(100%);
-  transition: all 400ms ease-out;
+  /* start state: centered horizontally, slightly above its final spot */
   opacity: 0;
+  transform: translate(-50%, -1rem);
+  transition:
+    transform 400ms ease,
+    opacity 400ms ease;
 }
 
 .msg-box.slide-in {
-  transform: translateX(8%);
   opacity: 1;
-  transition: all 400ms ease-in;
+  transform: translate(-50%, 0);
+}
+
+.msg-box.hidden {
+  opacity: 0;
+  transform: translate(-50%, -1rem);
 }
 
 .fade-in {
@@ -392,4 +451,148 @@ form button {
   }
 }
 
-/* Media queries */
+/* Keep autofilled inputs in the app's look */
+form input:-webkit-autofill,
+form input:-webkit-autofill:hover,
+form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  box-shadow: 0 0 0 1000px rgba(60, 50, 130, 0.9) inset;
+  -webkit-box-shadow: 0 0 0 1000px rgba(60, 50, 130, 0.9) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Delete confirmation */
+.location-manager .confirm-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 40, 0.6);
+  border-radius: 12px 12px 0 0;
+}
+
+.location-manager .confirm-overlay.show {
+  display: flex;
+}
+
+.confirm-box {
+  box-sizing: border-box;
+  width: 85%;
+  max-width: 19rem;
+  padding: 1.2rem;
+  border-radius: 10px;
+  background: rgb(52, 48, 120);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.confirm-text {
+  margin: 0 0 1rem;
+  color: rgba(245, 241, 241, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.confirm-actions button {
+  flex: 1;
+  width: auto;
+  margin: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#confirmCancel {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#confirmDelete {
+  background: rgba(200, 60, 80, 0.85);
+}
+
+/* Hamburger menu */
+.app-menu {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 25rem);
+  box-sizing: border-box;
+  padding: 0 1rem;
+  z-index: 900;
+  pointer-events: none; /* only the button and list catch clicks */
+}
+
+.app-menu.visible {
+  display: block;
+}
+
+.app-menu .menu-toggle {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+
+.app-menu .menu-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+}
+
+.app-menu .menu-list {
+  pointer-events: auto;
+  display: none;
+  list-style: none;
+  width: 9rem;
+  margin: 0.4rem 0 0;
+  padding: 0.3rem;
+  border-radius: 8px;
+  background: rgb(52, 48, 120);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.app-menu .menu-list.open {
+  display: block;
+}
+
+.app-menu .menu-list button {
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-menu .menu-list button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
