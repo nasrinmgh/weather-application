@@ -533,7 +533,7 @@ form input:-webkit-autofill:focus {
   transform: translateX(-50%);
   width: min(100%, 25rem);
   box-sizing: border-box;
-  padding: 0 1rem;
+  padding: 0;
   z-index: 900;
   pointer-events: none; /* only the button and list catch clicks */
 }

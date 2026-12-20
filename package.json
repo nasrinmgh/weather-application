@@ -4,7 +4,6 @@
   "description": "This is modern weather application, featuring Firebase authentication and OpenWeather API integration. Users can create an account, log in securely, and manage favorite cities to quickly access weather updates.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
