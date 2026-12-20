@@ -39,6 +39,7 @@ h5 {
   font-weight: unset;
   padding: unset;
   margin: unset;
+  overflow-x: hidden;
 }
 
 .open-sans {
@@ -528,9 +529,10 @@ form input:-webkit-autofill:focus {
 .app-menu {
   display: none;
   position: fixed;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: none;
   width: min(100%, 25rem);
   box-sizing: border-box;
   padding: 0;
