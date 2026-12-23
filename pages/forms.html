@@ -1,143 +1,303 @@
-<!-- LOGIN PAGE -->
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather app</title>
-</head>
-
-<body>
-
-    <section class="enter-page">
-        <article class="intro">
-            <h2 class="open-sans">Weather App</h2>
-            <p class="semi-transparent open-sans">Sign in to access your weather forecasts</p>
-        </article>
-        <article class="form-container glass">
-            <!-- LOGIN FORM -->
-            <div class="login-option smooth-transition active">
-                <div class="page-top">
-                    <h4 class="open-sans">Welcome!</h4>
-                    <p class="semi-transparent open-sans">Enter your credentials to access your account</p>
+<section class="enter-page">
+    <div class="auth-shell">
+        <!-- Brand story -->
+        <aside class="auth-story">
+            <div class="auth-story-top">
+                <div class="brand brand--light">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="15" r="6" fill="currentColor" />
+                            <path d="M5 22.5c4.2-3.4 8-3.4 12.2 0s8 3.4 12.8 0" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" />
+                            <path d="M8 28c3.2-2.5 6.1-2.5 9.3 0s6.1 2.5 9.9 0" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" opacity=".55" />
+                        </svg>
+                    </span>
+                    <span class="brand-name">bluehour</span>
                 </div>
-                <div class="login-form">
-                    <form>
-                        <label for="logEmail" class="semi-transparent">Email</label>
-                        <input id="logEmail" class="glass" type="text" name="user-email">
-                        <label for="logPassword" class="semi-transparent">Password</label>
-                        <div class="password-field">
-                            <input id="logPassword" class="glass" type="password" name="user-password">
-                            <button type="button" class="toggle-password" aria-label="Show password">
-                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.8" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                </svg>
-                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                                </svg>
-                            </button>
-                        </div> <a id="resetPassLink" href="#" class="semi-transparent" type="button">Forgot
-                            password?</a>
-                        <button id="signIn" type="submit">Sign in</button>
-                    </form>
+                <span class="auth-story-tag">Weather studio</span>
+            </div>
+
+            <div class="auth-story-copy">
+                <p class="eyebrow eyebrow--light">Weather, without the noise</p>
+                <h1>Step out <em>knowing</em> what the sky is up to.</h1>
+                <p>One calm place for the cities you care about — live conditions, the hours ahead, and the days to
+                    come.</p>
+            </div>
+
+            <div class="auth-visual" aria-hidden="true">
+                <div class="auth-visual-disc">
+                    <span class="auth-visual-ring auth-visual-ring--one"></span>
+                    <span class="auth-visual-ring auth-visual-ring--two"></span>
+                    <span class="auth-visual-sun"></span>
+                    <span class="auth-visual-cloud auth-visual-cloud--one"></span>
+                    <span class="auth-visual-cloud auth-visual-cloud--two"></span>
                 </div>
-                <div class="register-request">
-                    <p class="semi-transparent">Don't have an account?</p>
-                    <a id="signUp" href="#" class="semi-transparent">Sign up</a>
+                <div class="auth-mode-chip">
+                    <span class="auth-mode-icon">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round">
+                            <circle cx="16" cy="16" r="5" />
+                            <path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2.1 2.1M22.4 22.4l2.1 2.1M24.5 7.5l-2.1 2.1M9.6 22.4l-2.1 2.1" />
+                        </svg>
+                    </span>
+                    <span>
+                        <small>Current mode</small>
+                        <strong>Clear skies</strong>
+                    </span>
+                </div>
+                <div class="auth-reading-chip">
+                    <small>Feels like</small>
+                    <strong>18°</strong>
+                    <span>Light breeze</span>
                 </div>
             </div>
 
-            <!-- FORGOT PASSWORD FORM-->
-            <div class="resetpass-option smooth-transition">
-                <div class="page-top">
-                    <h4 class="open-sans">Reset Password</h4>
-                    <p class="semi-transparent open-sans">Enter your email address and we'll send you <br>a reset link
-                    </p>
+            <ul class="auth-points">
+                <li><span>01</span> Current conditions for every saved place</li>
+                <li><span>02</span> Animated sky modes that match the weather</li>
+                <li><span>03</span> A clear 3-hourly and 5-day outlook</li>
+            </ul>
+        </aside>
+
+        <!-- Forms -->
+        <div class="auth-panel">
+            <div class="form-container">
+                <!-- LOGIN -->
+                <div class="login-option smooth-transition active">
+                    <div class="page-top">
+                        <p class="eyebrow">Member access</p>
+                        <h2>Welcome back.</h2>
+                        <p>Sign in to pick up where you left off.</p>
+                    </div>
+
+                    <div class="demo-access" id="demoAccess">
+                        <span class="demo-access-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 4.5a5.5 5.5 0 0 0-5.2 7.3L3 18.1V21h3.4l1.2-1.2v-2.2h2.2l1.5-1.5v-1.6l1.2-.9a5.5 5.5 0 1 0 2-9.1Z" />
+                                <circle cx="15.5" cy="8.5" r="1.2" />
+                            </svg>
+                        </span>
+                        <p>
+                            <strong>Recruiter preview</strong>
+                            <span>Demo login is pre-filled. Just press Sign in.</span>
+                        </p>
+                        <button type="button" class="demo-clear" id="clearDemoBtn">Use my own</button>
+                    </div>
+
+                    <div class="login-form">
+                        <form novalidate>
+                            <div class="field">
+                                <label for="logEmail">Email address</label>
+                                <div class="field-control">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                                        <path d="m4 7 8 6 8-6" />
+                                    </svg>
+                                    <input id="logEmail" type="email" name="user-email" placeholder="you@example.com"
+                                        autocomplete="email">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="logPassword">Password</label>
+                                    <a id="resetPassLink" href="#" class="field-link">Forgot password?</a>
+                                </div>
+                                <div class="password-field field-control">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="5" y="10" width="14" height="10" rx="3" />
+                                        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                                    </svg>
+                                    <input id="logPassword" type="password" name="user-password"
+                                        placeholder="Your password" autocomplete="current-password">
+                                    <button type="button" class="toggle-password" aria-label="Show password">
+                                        <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                            viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        </svg>
+                                        <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                            viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button id="signIn" class="btn-primary" type="submit">
+                                <span>Sign in</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="register-request">
+                        <p>New to Bluehour?</p>
+                        <a id="signUp" href="#">Create an account</a>
+                    </div>
                 </div>
-                <div class="reset-form">
-                    <form>
-                        <label for="reEnterEmail" class="semi-transparent">Email</label>
-                        <input id="reEnterEmail" class="glass" type="text" name="user-email">
-                        <button id="sendLink">Send Reset Link</button>
-                    </form>
+
+                <!-- RESET PASSWORD -->
+                <div class="resetpass-option smooth-transition">
+                    <div class="page-top">
+                        <p class="eyebrow">Account help</p>
+                        <h2>Reset your password.</h2>
+                        <p>Tell us your email and we'll send a secure link to choose a new password.</p>
+                    </div>
+
+                    <div class="reset-form">
+                        <form novalidate>
+                            <div class="field">
+                                <label for="reEnterEmail">Email address</label>
+                                <div class="field-control">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                                        <path d="m4 7 8 6 8-6" />
+                                    </svg>
+                                    <input id="reEnterEmail" type="email" name="user-email" placeholder="you@example.com"
+                                        autocomplete="email">
+                                </div>
+                            </div>
+                            <button id="sendLink" class="btn-primary" type="submit">
+                                <span>Send reset link</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="back-to-login">
+                        <a class="backToSignIn" href="#">Back to sign in</a>
+                    </div>
                 </div>
-                <div class="back-to-login">
-                    <a class="backToSignIn semi-transparent" href="#">Go back to Sign in</a>
+
+                <!-- REGISTER -->
+                <div class="register-option smooth-transition">
+                    <div class="page-top">
+                        <p class="eyebrow">Create account</p>
+                        <h2>Make Bluehour yours.</h2>
+                        <p>Save your favourite cities and get straight to their forecast.</p>
+                    </div>
+
+                    <div class="register-form">
+                        <form novalidate>
+                            <div class="field">
+                                <label for="fullName">Full name</label>
+                                <div class="field-control">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="8" r="3.5" />
+                                        <path d="M4.5 20c.8-3.8 3.6-6 7.5-6s6.7 2.2 7.5 6" />
+                                    </svg>
+                                    <input id="fullName" type="text" placeholder="John Doe" autocomplete="name">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="signEmail">Email address</label>
+                                <div class="field-control">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                                        <path d="m4 7 8 6 8-6" />
+                                    </svg>
+                                    <input id="signEmail" type="email" name="user-email" placeholder="you@example.com"
+                                        autocomplete="email">
+                                </div>
+                            </div>
+
+                            <div class="field-row">
+                                <div class="field">
+                                    <label for="signPassword">Password</label>
+                                    <div class="password-field field-control">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="5" y="10" width="14" height="10" rx="3" />
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                                        </svg>
+                                        <input id="signPassword" type="password" name="user-password" placeholder="6+ characters"
+                                            autocomplete="new-password">
+                                        <button type="button" class="toggle-password" aria-label="Show password">
+                                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                            </svg>
+                                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="passConfirm">Confirm password</label>
+                                    <div class="password-field field-control">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="5" y="10" width="14" height="10" rx="3" />
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                                        </svg>
+                                        <input id="passConfirm" type="password" name="user-password"
+                                            placeholder="Re-enter" autocomplete="new-password">
+                                        <button type="button" class="toggle-password" aria-label="Show password">
+                                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                            </svg>
+                                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agreement-check">
+                                <input id="agreeCheck" type="checkbox">
+                                <p>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+                            </div>
+
+                            <button id="createAccountBtn" class="btn-primary" type="submit">
+                                <span>Create my account</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="back-to-login">
+                        <p>Already have an account?</p>
+                        <a class="backToSignIn" href="#">Sign in instead</a>
+                    </div>
                 </div>
             </div>
 
-            <!-- REGISTER FORM -->
-            <div class="register-option smooth-transition">
-                <div class="page-top">
-                    <h4 class="open-sans">Create Account</h4>
-                    <p class="semi-transparent open-sans">Sign up for a new weather account</p>
-                </div>
-                <div class="register-form">
-                    <form>
-                        <label for="signEmail" class="semi-transparent">Email</label>
-                        <input id="signEmail" class="glass" type="text" name="user-email">
-                        <label for="signPassword" class="semi-transparent">Password</label>
-                        <div class="password-field">
-                            <input id="signPassword" class="glass" type="password" name="user-password">
-                            <button type="button" class="toggle-password" aria-label="Show password">
-                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.8" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                </svg>
-                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                                </svg>
-                            </button>
-                        </div> <label for="fullName" class="semi-transparent">Full Name</label>
-                        <input id="fullName" class="glass" type="text" placeholder="John Doe">
-                        <label for="logPassword" class="semi-transparent">Password</label>
-                        <div class="password-field">
-                            <input id="passConfirm" class="glass" type="password" name="user-password">
-                            <button type="button" class="toggle-password" aria-label="Show password">
-                                <svg class="icon-eye" width="18" height="18" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                </svg>
-                                <svg class="icon-eye-off" width="18" height="18" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="agreement-check">
-                            <input id="agreeCheck" type="checkbox">
-                            <p class="semi-transparent">I agree to the <a href="">Terms of Services</a> and
-                                <a href="">Privacy Policy</a>
-                            </p>
-                        </div>
-                        <button id="createAccountBtn" type="submit">Create Account</button>
-                    </form>
-                </div>
-                <div class="back-to-login">
-                    <p class="semi-transparent">Already have an account?</p>
-                    <a class="backToSignIn semi-transparent" href="#">Go back to Sign in</a>
-                </div>
-        </article>
-        <article class="copyright-footer">
-            <p id="copyRight" class="semi-transparent open-sans">2025 Weather App</p>
-        </article>
-    </section>
-</body>
-
-</html>
+            <p class="copyright-footer" id="copyRight">© 2026 Bluehour Weather Studio</p>
+        </div>
+    </div>
+</section>

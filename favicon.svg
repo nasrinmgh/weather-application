@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bluehour">
+  <defs>
+    <linearGradient id="bh-bg" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d4dbb"/>
+      <stop offset="1" stop-color="#2f9bff"/>
+    </linearGradient>
+    <linearGradient id="bh-sun" x1="22" y1="16" x2="44" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfeaff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bh-bg)"/>
+  <circle cx="32" cy="26" r="11" fill="url(#bh-sun)"/>
+  <path d="M10 39c7.4-6.2 14.2-6.2 21.6 0s14.2 6.2 22.4 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M15 48.5c5.6-4.6 10.8-4.6 16.4 0s10.8 4.6 17.6 0" fill="none" stroke="#9ed8ff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+</svg>

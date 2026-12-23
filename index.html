@@ -4,34 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
+    <meta name="theme-color" content="#061b36">
+    <meta name="description" content="Bluehour is a calm, clear weather studio for the places you care about.">
+    <title>Bluehour — Weather Studio</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <!--
     <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/loading.css">-->
-    <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/weather-page.css">
+    <link rel="stylesheet" href="./css/loading.css">
 </head>
 
 <body>
     <main id="app"></main>
-    <nav class="app-menu" id="appMenu">
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M4 6h16M4 12h16M4 18h16" />
+
+    <nav class="app-menu" id="appMenu" aria-label="Account menu">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"
+            aria-controls="menuList">
+            <span class="menu-toggle-label">Menu</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h10" />
             </svg>
         </button>
         <ul class="menu-list" id="menuList">
-            <li><button type="button" id="menuHome">Home</button></li>
-            <li><button type="button" id="menuLogout">Log out</button></li>
+            <li>
+                <button type="button" id="menuHome">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.5 10.5 12 4l8.5 6.5V20h-6v-6h-5v6h-6v-9.5Z" />
+                    </svg>
+                    Home
+                </button>
+            </li>
+            <li>
+                <button type="button" id="menuLogout" class="menu-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 4H5v16h5M14.5 8l4 4-4 4M8 12h10" />
+                    </svg>
+                    Log out
+                </button>
+            </li>
         </ul>
     </nav>
-    <!-- J.S SCRIPTS-->
+
     <script type="module" src="./js/main.js"></script>
 </body>
 

@@ -1,176 +1,382 @@
-<!DOCTYPE html>
-<html lang="en">
+<section class="home-page">
+    <div class="home-shell">
+        <header class="home-top">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="15" r="6" fill="currentColor" />
+                        <path d="M5 22.5c4.2-3.4 8-3.4 12.2 0s8 3.4 12.8 0" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <path d="M8 28c3.2-2.5 6.1-2.5 9.3 0s6.1 2.5 9.9 0" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" opacity=".55" />
+                    </svg>
+                </span>
+                <span class="brand-name">bluehour</span>
+            </div>
+            <p class="home-top-note">Your quiet corner of the sky</p>
+        </header>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/weather-page.css">
-    <link rel="stylesheet" href="../css/home.css">
-    <link rel="stylesheet" href="../css/loading.css">
-    <title>Home</title>
-</head>
+        <div class="home-hero">
+            <div class="home-copy">
+                <p class="eyebrow"><span class="eyebrow-index">01</span> Your sky, distilled</p>
+                <h1>Know the sky <em>before</em> you step into it.</h1>
+                <p class="home-lede">Keep the places you love in one calm, clear view — current conditions, the hours
+                    ahead, and the days to come.</p>
 
-<body>
-    <!-- Home Page -->
-    <section class="home-page">
-        <article class="header">
-            <div id="appName">Welcome to Weather App</div>
-            <div id="appDescription" class="semi-transparent">Get accurate weather forecasts for your <br>
-                favorite locations around the world</div>
-        </article>
-        <article class="intro-cards">
-            <div class="card-container glass">
-                <div class="card-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                        <path
-                            d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z" />
-                    </svg>
-                </div>
-                <div class="card-description">
-                    <div class="feature-title">Multipe Locations</div>
-                    <div class="semi-transparent">Track weather in all your favorite cities</div>
+                <div class="home-actions">
+                    <button type="button" class="footer-btn">
+                        <span class="footer-btn-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                        </span>
+                        <span id="homeCtaLabel">Add your location</span>
+                    </button>
+
+                    <div class="home-default">
+                        <span class="home-default-label">Default place</span>
+                        <strong id="homeDefaultCity">Not chosen yet</strong>
+                        <span id="homeDefaultMeta" class="home-default-meta">Add a city to get started</span>
+                    </div>
                 </div>
             </div>
-            <div class="card-container glass">
-                <div class="card-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                        <path
-                            d="M32 400C32 479.5 96.5 544 176 544L480 544C550.7 544 608 486.7 608 416C608 364.4 577.5 319.9 533.5 299.7C540.2 286.6 544 271.7 544 256C544 203 501 160 448 160C430.3 160 413.8 164.8 399.6 173.1C375.5 127.3 327.4 96 272 96C192.5 96 128 160.5 128 240C128 248 128.7 255.9 129.9 263.5C73 282.7 32 336.6 32 400z" />
-                    </svg>
+
+            <aside class="home-dial" aria-hidden="true">
+                <div class="dial">
+                    <span class="dial-orbit dial-orbit--outer"></span>
+                    <span class="dial-orbit dial-orbit--inner"></span>
+                    <span class="dial-tick dial-tick--n">N</span>
+                    <span class="dial-tick dial-tick--e">E</span>
+                    <span class="dial-tick dial-tick--s">S</span>
+                    <span class="dial-tick dial-tick--w">W</span>
+                    <span class="dial-sun"></span>
+                    <span class="dial-cloud dial-cloud--a"></span>
+                    <span class="dial-cloud dial-cloud--b"></span>
+                    <span class="dial-rain"></span>
+                    <div class="dial-readout">
+                        <small>Sky index</small>
+                        <strong>Calm</strong>
+                        <span>Ready when you are</span>
+                    </div>
+                    <span class="dial-coord dial-coord--top">38° 43′ N</span>
+                    <span class="dial-coord dial-coord--bottom">blue hour · 18°</span>
                 </div>
-                <div class="card-description">
-                    <div class="feature-title">5-days Forecasts</div>
-                    <div class="semi-transparent">Plan ahead with detailed weather predictions</div>
+            </aside>
+        </div>
+
+        <section class="home-features" aria-label="What Bluehour does">
+            <article class="feature feature--lead">
+                <div class="feature-head">
+                    <span class="feature-num">01</span>
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+                            <circle cx="12" cy="9" r="2.6" />
+                        </svg>
+                    </span>
                 </div>
-            </div>
-            <div class="card-container glass">
-                <div class="card-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                        <path
-                            d="M210.2 53.9C217.6 50.8 226 51.7 232.7 56.1L320.5 114.3L408.3 56.1C415 51.7 423.4 50.9 430.8 53.9C438.2 56.9 443.4 63.5 445 71.3L465.9 174.5L569.1 195.4C576.9 197 583.5 202.4 586.5 209.7C589.5 217 588.7 225.5 584.3 232.2L526.1 320L584.3 407.8C588.7 414.5 589.5 422.9 586.5 430.3C583.5 437.7 576.9 443.1 569.1 444.6L465.8 465.4L445 568.7C443.4 576.5 438 583.1 430.7 586.1C423.4 589.1 414.9 588.3 408.2 583.9L320.4 525.7L232.6 583.9C225.9 588.3 217.5 589.1 210.1 586.1C202.7 583.1 197.3 576.5 195.8 568.7L175 465.4L71.7 444.5C63.9 442.9 57.3 437.5 54.3 430.2C51.3 422.9 52.1 414.4 56.5 407.7L114.7 320L56.5 232.2C52.1 225.5 51.3 217.1 54.3 209.7C57.3 202.3 63.9 196.9 71.7 195.4L175 174.6L195.9 71.3C197.5 63.5 202.9 56.9 210.2 53.9zM239.6 320C239.6 275.6 275.6 239.6 320 239.6C364.4 239.6 400.4 275.6 400.4 320C400.4 364.4 364.4 400.4 320 400.4C275.6 400.4 239.6 364.4 239.6 320zM448.4 320C448.4 249.1 390.9 191.6 320 191.6C249.1 191.6 191.6 249.1 191.6 320C191.6 390.9 249.1 448.4 320 448.4C390.9 448.4 448.4 390.9 448.4 320z" />
-                    </svg>
+                <h2>Every place you watch, <em>side by side.</em></h2>
+                <p>Save the cities that matter, choose a default, and open their forecast in one tap.</p>
+                <div class="feature-cities" aria-hidden="true">
+                    <span>Lisbon</span><span>Kyoto</span><span>Cape Town</span><span>+ yours</span>
                 </div>
-                <div class="card-description">
-                    <div class="feature-title">Hourly Updates</div>
-                    <div class="semi-transparent">Stay informed with real-time weather data</div>
+            </article>
+
+            <article class="feature">
+                <div class="feature-head">
+                    <span class="feature-num">02</span>
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3.5" y="5" width="17" height="15" rx="3" />
+                            <path d="M3.5 10h17M8 3.5v3M16 3.5v3" />
+                        </svg>
+                    </span>
                 </div>
-            </div>
-        </article>
-        <button class="footer-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                <h2>Five days, <em>no guesswork.</em></h2>
+                <p>Highs, lows, humidity and conditions rolled into one honest daily line.</p>
+                <div class="feature-bars" aria-hidden="true">
+                    <span style="--h: 46%"></span>
+                    <span style="--h: 68%"></span>
+                    <span style="--h: 38%"></span>
+                    <span style="--h: 82%"></span>
+                    <span style="--h: 58%"></span>
+                    <span style="--h: 72%"></span>
+                    <span style="--h: 50%"></span>
+                </div>
+            </article>
+
+            <article class="feature">
+                <div class="feature-head">
+                    <span class="feature-num">03</span>
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.5" />
+                            <path d="M12 7.5V12l3 2" />
+                        </svg>
+                    </span>
+                </div>
+                <h2>Read the rhythm <em>of the day.</em></h2>
+                <p>Three-hourly updates show how the sky shifts from morning to midnight.</p>
+                <div class="feature-ticks" aria-hidden="true">
+                    <span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span>
+                </div>
+            </article>
+        </section>
+
+        <footer class="home-foot">
+            <span>Bluehour Weather Studio</span>
+            <span>Live data from OpenWeather</span>
+        </footer>
+    </div>
+</section>
+
+<!-- Saved locations drawer -->
+<div class="location-backdrop" id="locationBackdrop"></div>
+<section class="location-manager" role="dialog" aria-modal="true" aria-labelledby="locationTitle" aria-hidden="true">
+    <div class="slide-header">
+        <div>
+            <p class="eyebrow">Saved places</p>
+            <h3 id="locationTitle">Where should we look?</h3>
+        </div>
+        <button id="crossBtn" class="icon-button icon-button--dark" type="button" aria-label="Close saved locations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
             </svg>
-            <p>Add Your Location</p>
         </button>
-    </section>
-
-    <!-- Location manager -->
-    <section class="location-manager">
-        <div class="slide-header">
-            <h3>Saved Locations</h3>
-            <button id="crossBtn" class="semi-transparent"><svg xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 640 640">
-                    <path
-                        d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
-                </svg>
-            </button>
-        </div>
-        <div class="search-bar">
-            <input class="glass" id="searchInput" type="text" placeholder="Add new location">
-            <button class="glass" id="searchBtn"><svg class="semi-transparent" xmlns="http://www.w3.org/2000/svg"
-                    fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                </svg>
-            </button>
-        </div>
-        <div class="saved-cities"></div>
-        <button class="glass semi-transparent" id="search-done-btn">Go to Weather</button>
-    </section>
-
-    <!-- Delete confirmation -->
-    <div class="confirm-overlay" id="confirmOverlay" style="display:none">
-        <div class="confirm-box">
-            <p class="confirm-text">Delete <strong id="confirmCityName"></strong> from your saved locations?</p>
-            <div class="confirm-actions">
-                <button type="button" id="confirmCancel">Cancel</button>
-                <button type="button" id="confirmDelete">Delete</button>
-            </div>
-        </div>
     </div>
 
-    <!-- Loading UI-->
-    <section class="loading-page" style="display: none;">
-        <div class="loading-content">
-            <svg class="cloud-icon" xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-                <path
-                    d="M112 256C112 167.6 183.6 96 272 96C319.1 96 361.4 116.4 390.7 148.7C401.3 145.6 412.5 144 424 144C490.3 144 544 197.7 544 264C544 277.2 541.9 289.9 537.9 301.8C579.5 322.9 608 366.1 608 416C608 486.7 550.7 544 480 544L176 544C96.5 544 32 479.5 32 400C32 343.2 64.9 294.1 112.7 270.6C112.3 265.8 112 260.9 112 256zM272 144C210.1 144 160 194.1 160 256C160 264.4 160.9 272.6 162.7 280.5C165.4 292.6 158.4 304.8 146.6 308.6C107.9 321 80 357.3 80 400C80 453 123 496 176 496L480 496C524.2 496 560 460.2 560 416C560 378.6 534.3 347.1 499.5 338.4C492 336.5 485.9 331.2 483 324.1C480.1 317 480.9 308.9 485 302.4C492 291.3 496 278.2 496 264.1C496 224.3 463.8 192.1 424 192.1C412.9 192.1 402.5 194.6 393.2 199C382.7 204 370.1 200.7 363.4 191.2C343.1 162.6 309.7 144.1 272.1 144.1z" />
+    <div class="search-bar">
+        <div class="search-control">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
             </svg>
-            <svg class="snow-icon" xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-                <path
-                    d="M344.1 56C344.1 42.7 333.4 32 320.1 32C306.8 32 296.1 42.7 296.1 56L296.1 134.1L273.1 111.1C263.7 101.7 248.5 101.7 239.2 111.1C229.9 120.5 229.8 135.7 239.2 145L296.2 202L296.2 278.5L230 240.3L209.1 162.5C205.7 149.7 192.5 142.1 179.7 145.5C166.9 148.9 159.2 162 162.7 174.8L171.1 206.3L103.5 167.3C92 160.6 77.3 164.5 70.7 176C64.1 187.5 68 202.2 79.5 208.8L147.1 247.8L115.6 256.2C102.8 259.6 95.2 272.8 98.6 285.6C102 298.4 115.2 306 128 302.6L205.8 281.7L272 319.9L205.8 358.1L128 337.2C115.2 333.8 102 341.4 98.6 354.2C95.2 367 102.8 380.2 115.6 383.6L147.1 392L79.5 431C68 437.8 64.1 452.5 70.7 464C77.3 475.5 92 479.4 103.5 472.8L171.1 433.8L162.7 465.3C159.3 478.1 166.9 491.3 179.7 494.7C192.5 498.1 205.7 490.5 209.1 477.7L230 399.9L296.2 361.7L296.2 438.2L239.2 495.2C229.8 504.6 229.8 519.8 239.2 529.1C248.6 538.4 263.8 538.5 273.1 529.1L296.1 506.1L296.1 584.2C296.1 597.5 306.8 608.2 320.1 608.2C333.4 608.2 344.1 597.5 344.1 584.2L344.1 506.1L367.1 529.1C376.5 538.5 391.7 538.5 401 529.1C410.3 519.7 410.4 504.5 401 495.2L344 438.2L344 361.7L410.2 399.9L431.1 477.7C434.5 490.5 447.7 498.1 460.5 494.7C473.3 491.3 480.9 478.1 477.5 465.3L469.1 433.8L536.7 472.8C548.2 479.4 562.9 475.5 569.5 464C576.1 452.5 572.2 437.8 560.7 431.2L493.1 392.2L524.6 383.8C537.4 380.4 545 367.2 541.6 354.4C538.2 341.6 525 334 512.2 337.4L434.4 358.3L368.2 320.1L434.4 281.9L512.2 302.8C525 306.2 538.2 298.6 541.6 285.8C545 273 537.4 259.8 524.6 256.4L493.1 248L560.7 209C572.2 202.4 576.1 187.7 569.5 176.2C562.9 164.7 548.2 160.8 536.7 167.4L469.1 206.4L477.5 174.9C480.9 162.1 473.3 148.9 460.5 145.5C447.7 142.1 434.5 149.7 431.1 162.5L410.2 240.3L344 278.5L344 202L401 145C410.4 135.6 410.4 120.4 401 111.1C391.6 101.8 376.4 101.7 367.1 111.1L344.1 134.1L344.1 56z" />
-            </svg>
-            <div class="loading-icons">
-                <svg class="cloud-moon" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-                    <path
-                        d="M480 64C411.4 64 352.9 107.1 330.2 167.8C347.3 181.9 359.8 201.3 365.1 223.6C405 245.3 432 287.5 432 336.1C432 349.6 429.9 362.6 426.1 374.8C443 380.8 461.1 384.1 480 384.1C523 384.1 562.1 367.1 590.8 339.5C595.4 335.1 596.7 328.3 594.1 322.5C591.5 316.7 585.5 313.2 579.2 313.7C576.2 313.9 573.1 314.1 570 314.1C506.5 314.1 455 262.6 455 199.1C455 154 481 114.9 518.8 96.1C524.5 93.3 527.8 87.2 527 80.9C526.2 74.6 521.6 69.3 515.4 67.9C504 65.4 492.2 64 480 64zM304 416C348.2 416 384 380.2 384 336C384 297 356.1 264.5 319.2 257.4C319.7 254.3 320 251.2 320 248C320 217.1 294.9 192 264 192C251.6 192 240.1 196 230.9 202.8C217.5 177.3 190.8 160 160 160C115.8 160 80 195.8 80 240C80 247.4 81 254.6 82.9 261.5C53.1 273.1 32 302.1 32 336C32 380.2 67.8 416 112 416L304 416zM101 465.1C88.4 460.9 74.8 467.7 70.6 480.3L49.2 544.4C45 557 51.8 570.6 64.4 574.8C77 579 90.6 572.2 94.8 559.6L116.2 495.5C120.4 482.9 113.6 469.3 101 465.1zM221 465.1C208.4 460.9 194.8 467.7 190.6 480.3L169.2 544.4C165 557 171.8 570.6 184.4 574.8C197 579 210.6 572.2 214.8 559.6L236.2 495.5C240.4 482.9 233.6 469.3 221 465.1zM341 465.1C328.4 460.9 314.8 467.7 310.6 480.3L289.2 544.4C285 557 291.8 570.6 304.4 574.8C317 579 330.6 572.2 334.8 559.6L356.2 495.5C360.4 482.9 353.6 469.3 341 465.1z" />
-                </svg>
-                <div class="wind-icon"><svg xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-                        <path
-                            d="M352 96C352 113.7 366.3 128 384 128L424 128C437.3 128 448 138.7 448 152C448 165.3 437.3 176 424 176L96 176C78.3 176 64 190.3 64 208C64 225.7 78.3 240 96 240L424 240C472.6 240 512 200.6 512 152C512 103.4 472.6 64 424 64L384 64C366.3 64 352 78.3 352 96zM416 448C416 465.7 430.3 480 448 480L480 480C533 480 576 437 576 384C576 331 533 288 480 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L480 352C497.7 352 512 366.3 512 384C512 401.7 497.7 416 480 416L448 416C430.3 416 416 430.3 416 448zM192 576L232 576C280.6 576 320 536.6 320 488C320 439.4 280.6 400 232 400L96 400C78.3 400 64 414.3 64 432C64 449.7 78.3 464 96 464L232 464C245.3 464 256 474.7 256 488C256 501.3 245.3 512 232 512L192 512C174.3 512 160 526.3 160 544C160 561.7 174.3 576 192 576z" />
-                    </svg></div>
-                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-                    <path
-                        d="M232.6 56.1C225.9 51.7 217.5 50.9 210.1 53.9C202.7 56.9 197.4 63.5 195.9 71.3L175 174.6L71.7 195.4C63.9 197 57.3 202.4 54.3 209.7C51.3 217 52.1 225.5 56.5 232.2L114.7 320L56.5 407.8C52.1 414.5 51.3 422.9 54.3 430.3C57.3 437.7 63.9 443.1 71.7 444.6L175 465.4L195.9 568.7C197.5 576.5 202.9 583.1 210.2 586.1C217.5 589.1 226 588.3 232.7 583.9L320.5 525.7L408.3 583.9C415 588.3 423.4 589.1 430.8 586.1C438.2 583.1 443.6 576.5 445.1 568.7L466 465.5L569.2 444.6C577 443 583.6 437.6 586.6 430.3C589.6 423 588.8 414.5 584.4 407.8L526.2 320L584.4 232.2C588.8 225.5 589.6 217.1 586.6 209.7C583.6 202.3 577 196.9 569.2 195.4L465.8 174.6L445 71.3C443.4 63.5 438 57 430.6 53.9C423.2 50.8 414.8 51.7 408.1 56.1L320.4 114.3L232.6 56.1zM218.9 199.7L235.9 115.8L307.2 163.1C315.2 168.4 325.7 168.4 333.7 163.1L405 115.8L422 199.7C423.9 209.2 431.3 216.5 440.8 218.5L524.7 235.5L477.4 306.8C472.1 314.8 472.1 325.3 477.4 333.3L524.7 404.6L440.8 421.6C431.3 423.5 423.9 430.9 422 440.4L405 524.3L333.7 477C325.7 471.7 315.2 471.7 307.2 477L235.9 524.3L218.9 440.4C217 430.9 209.6 423.5 200.1 421.6L116.2 404.6L163.5 333.3C168.8 325.3 168.8 314.8 163.5 306.8L116.2 235.5L200.1 218.5C209.6 216.6 216.9 209.2 218.9 199.7zM271.6 320C271.6 293.3 293.3 271.6 320 271.6C346.7 271.6 368.4 293.3 368.4 320C368.4 346.7 346.7 368.4 320 368.4C293.3 368.4 271.6 346.7 271.6 320zM416.4 320C416.4 266.8 373.2 223.6 320 223.6C266.8 223.6 223.6 266.8 223.6 320C223.6 373.2 266.8 416.4 320 416.4C373.2 416.4 416.4 373.2 416.4 320z" />
-                </svg>
-            </div>
-            <h2>Fetching Weather Data</h2>
-            <p>Getting the latest forecast for you ...</p>
-            <div class="progress-bar">
-                <div class="progress"></div>
-            </div>
-            <div class="dots">
-                <span></span><span></span><span></span>
-            </div>
+            <input id="searchInput" type="text" placeholder="Search a city, e.g. Lisbon" autocomplete="off"
+                aria-label="Search for a city">
         </div>
-    </section>
+        <button id="searchBtn" class="search-add" type="button" aria-label="Add city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+        </button>
+    </div>
 
-    <!-- Weather Page -->
-    <section class="weather-page" style="display: none;">
-        <article class="weather-header">
-            <div id="cityDisplay"></div>
-            <div id="degree"></div>
-            <div id="airCondition"></div>
-            <div class="details">
-                <div id="humidity"></div>
-                <div id="visibility"></div>
+    <div class="saved-cities"></div>
+
+    <div class="location-footer">
+        <p class="location-hint">Choose a place to open its full forecast.</p>
+        <button class="btn-primary" id="search-done-btn" type="button">
+            <span>Open weather</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+        </button>
+    </div>
+</section>
+
+<!-- Delete confirmation -->
+<div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-box">
+        <span class="confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M4 7h16M9 7V4.5h6V7M7 7l.8 12h8.4L17 7M10 11v4.5M14 11v4.5" />
+            </svg>
+        </span>
+        <h4 id="confirmTitle">Remove this place?</h4>
+        <p class="confirm-text"><strong id="confirmCityName"></strong> will be removed from your saved locations.</p>
+        <div class="confirm-actions">
+            <button type="button" id="confirmCancel">Keep it</button>
+            <button type="button" id="confirmDelete">Remove</button>
+        </div>
+    </div>
+</div>
+
+<!-- Loading -->
+<section class="loading-page" style="display: none;" aria-live="polite">
+    <div class="loading-content">
+        <div class="loading-radar" aria-hidden="true">
+            <span class="loading-ring loading-ring--one"></span>
+            <span class="loading-ring loading-ring--two"></span>
+            <span class="loading-ring loading-ring--three"></span>
+            <span class="loading-sweep"></span>
+            <span class="loading-mark">
+                <svg viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="15" r="6" fill="currentColor" />
+                    <path d="M5 22.5c4.2-3.4 8-3.4 12.2 0s8 3.4 12.8 0" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" />
+                    <path d="M8 28c3.2-2.5 6.1-2.5 9.3 0s6.1 2.5 9.9 0" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" opacity=".55" />
+                </svg>
+            </span>
+        </div>
+        <p class="eyebrow eyebrow--light">Reading the sky</p>
+        <h2>Fetching the forecast</h2>
+        <p class="loading-copy">Checking the latest conditions for <strong id="loadingCity">your place</strong>…</p>
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Weather page -->
+<section class="weather-page" data-mode="clear-day" data-day="day" style="display: none;">
+    <div class="weather-scene" aria-hidden="true">
+        <span class="scene-grid"></span>
+        <span class="scene-stars scene-stars--one"></span>
+        <span class="scene-stars scene-stars--two"></span>
+        <span class="scene-shooting"></span>
+        <span class="scene-rays"></span>
+        <span class="scene-sun"></span>
+        <span class="scene-moon"></span>
+        <div class="scene-clouds">
+            <span class="cloud cloud--one"></span>
+            <span class="cloud cloud--two"></span>
+            <span class="cloud cloud--three"></span>
+            <span class="cloud cloud--four"></span>
+        </div>
+        <div class="scene-rain"></div>
+        <div class="scene-snow"></div>
+        <div class="scene-fog"></div>
+        <span class="scene-lightning"></span>
+        <span class="scene-horizon"></span>
+        <span class="scene-vignette"></span>
+    </div>
+
+    <div class="weather-shell">
+        <header class="weather-topbar">
+            <button type="button" class="back-home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+                <span>All places</span>
+            </button>
+            <div class="weather-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="15" r="6" fill="currentColor" />
+                        <path d="M5 22.5c4.2-3.4 8-3.4 12.2 0s8 3.4 12.8 0" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-name">bluehour</span>
             </div>
+            <div class="weather-status">
+                <span class="live-dot"></span>
+                <span>Live sky report</span>
+                <span class="weather-status-sep"></span>
+                <span id="weatherDate">—</span>
+            </div>
+        </header>
+
+        <article class="weather-hero">
+            <div class="weather-now">
+                <p class="weather-eyebrow">
+                    <span class="live-dot live-dot--bright"></span>
+                    Current conditions
+                    <span class="weather-eyebrow-sep">/</span>
+                    <span id="weatherLocalTime">—</span>
+                </p>
+
+                <div class="weather-place">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+                        <circle cx="12" cy="9" r="2.6" />
+                    </svg>
+                    <h1 id="cityDisplay">—</h1>
+                    <span class="weather-country" id="countryCode"></span>
+                </div>
+
+                <div class="weather-reading">
+                    <div class="weather-temp" aria-label="Current temperature">
+                        <span id="degree">—</span><span class="degree-unit">C</span>
+                    </div>
+                    <div class="weather-condition-block">
+                        <span class="weather-condition-label">Sky</span>
+                        <p id="airCondition" class="weather-condition">—</p>
+                        <p class="weather-feels" id="feelsLike">—</p>
+                    </div>
+                </div>
+
+                <div class="weather-hilo" aria-label="Today's high and low">
+                    <span>High <strong id="highTemp">—</strong></span>
+                    <span class="weather-hilo-line"></span>
+                    <span>Low <strong id="lowTemp">—</strong></span>
+                    <span class="weather-hilo-line"></span>
+                    <span id="daylightNote">3-hourly forecast</span>
+                </div>
+
+                <dl class="weather-metrics">
+                    <div>
+                        <dt>Humidity</dt>
+                        <dd id="humidity">—</dd>
+                    </div>
+                    <div>
+                        <dt>Visibility</dt>
+                        <dd id="visibility">—</dd>
+                    </div>
+                    <div>
+                        <dt>Wind</dt>
+                        <dd id="windSpeed">—</dd>
+                    </div>
+                    <div>
+                        <dt>Feels like</dt>
+                        <dd id="feelsLikeMetric">—</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <aside class="weather-mode" aria-label="Current weather mode">
+                <div class="mode-top">
+                    <span class="mode-kicker">Current mode</span>
+                    <span class="mode-index" id="modeIndex">01</span>
+                </div>
+                <div class="mode-art">
+                    <span class="mode-halo" aria-hidden="true"></span>
+                    <div class="mode-icon" id="weatherModeIcon"></div>
+                </div>
+                <div class="mode-caption">
+                    <p class="mode-overline" id="weatherModeKicker">Sky report</p>
+                    <h2 id="weatherMode">—</h2>
+                    <p id="weatherModeNote">—</p>
+                </div>
+                <div class="mode-footer">
+                    <span>Bluehour sky report</span>
+                    <span id="modeCoord">—</span>
+                </div>
+            </aside>
         </article>
 
-        <!-- Toggle options -->
-        <article class="forecast-toggle">
-            <label class="toggle-switch" for="forecastToggle">
-                <input type="checkbox" class="toggle-input" id="forecastToggle">
-                <span class="slider"></span>
-            </label>
-            <span class="toggle-label" id="hourlyToggle">Hourly Forecast</span>
-            <span class="toggle-label" id="dailyToggle">Daily Forecast</span>
-        </article>
-        <div class="toggle-options">
-            <div class="hourly-forecast"></div>
-            <div class="daily-forecast"></div>
-        </div>
-    </section>
+        <section class="forecast-deck">
+            <header class="forecast-head">
+                <div class="forecast-title">
+                    <p class="eyebrow eyebrow--light">The outlook</p>
+                    <h2>What the next days <em>hold.</em></h2>
+                </div>
+                <div class="forecast-tabs" role="tablist" aria-label="Forecast view">
+                    <button type="button" class="forecast-tab is-active" id="tabHourly" data-view="hourly" role="tab"
+                        aria-selected="true" aria-controls="hourlyPanel">Hourly</button>
+                    <button type="button" class="forecast-tab" id="tabDaily" data-view="daily" role="tab"
+                        aria-selected="false" aria-controls="dailyPanel" tabindex="-1">5-day</button>
+                </div>
+            </header>
+            <div class="hourly-forecast" id="hourlyPanel" role="tabpanel" aria-labelledby="tabHourly"></div>
+            <div class="daily-forecast" id="dailyPanel" role="tabpanel" aria-labelledby="tabDaily" hidden></div>
+        </section>
 
-    <script src="../js/main.js" type="module"></script>
-    <script src="../js/locationmanager.js" type="module"></script>
-    <script src="../js/weather-page.js" type="module"></script>
-</body>
-
-</html>
+        <footer class="weather-footer">
+            <span>Bluehour Weather Studio</span>
+            <span>Forecast data from OpenWeather · Times shown in local city time</span>
+        </footer>
+    </div>
+</section>
